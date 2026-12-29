@@ -12,17 +12,18 @@ cli:
   # artifact the vendor's bash launcher (~/.local/bin/muse) downloads as
   # muse-bin-<ver> — pinned and verified against the vendor's manifest.json
   # (checksum_algorithm sha256; aarch64_macos was downloaded and re-hashed on a
-  # trusted dev host on 2026-10-09 and matched). Raw executables. The managed
+  # trusted dev host on 2026-10-09 and matched). 1.5.5 (2026-12-29): checksums
+  # from the public ACP registry; aarch64_macos re-hashed the same way. Raw executables. The managed
   # binary is the versioned muse-bin, NOT the self-updating launcher, so there
   # is no auto-update to switch off. Proprietary: Meta's Muse Code terms.
   managed:
     source: vendor-url
-    version: 1.4.4-R5419.1
+    version: 1.5.5-R11585.1
     license: Meta Muse Code Terms of Service (proprietary)
     license_url: https://dev.meta.ai/
     # NO THIRD-PARTY TRACKING (Sprint #434 rule 2, docs/bashy-supply-chain-audit.md):
     # muse has NO env switch, so there is no `env:` block here. Audited against
-    # the pinned 1.4.4-R5419.1 binary: no DO_NOT_TRACK read, and the whole
+    # 1.4.4-R5419.1, and again on 1.5.5-R11585.1 with the same results: no DO_NOT_TRACK read, and the whole
     # MUSE_* surface carries no telemetry variable. Its lever is a SETTING, and
     # the key is MEASURED rather than inferred — muse refuses a run on an
     # unknown -c key, which makes it a reliable oracle:
@@ -42,19 +43,19 @@ cli:
     assets:
       darwin/arm64:
         url: https://lookaside.facebook.com/lookaside/muse/download/?channel=muse&version={version}&file=muse-aarch64-macos
-        sha256: 7f708414207d1665858baa6ef2ef0f5c69c727f5b3c00243fa398c2f5d5b5cc0
+        sha256: 5912277c370f588216b182d2df9b747cf0cfe019cb68d4b3ea5b4a4642bde272
       darwin/amd64:
         url: https://lookaside.facebook.com/lookaside/muse/download/?channel=muse&version={version}&file=muse-x86-macos
-        sha256: d88fc9da14cff06a5f40e209e8c3502451329d8d5143c147bb7b7609204d1aa2
+        sha256: 090887eea7ddd74cad650fb4974d35492e21fcb2daabfda57f93570dcdfec41e
       linux/amd64:
         url: https://lookaside.facebook.com/lookaside/muse/download/?channel=muse&version={version}&file=muse-x86-linux
-        sha256: cfc9d068441ff46036ad6bbf30dd794043b25b7efb69648c92c022ccf65f7d19
+        sha256: cd34211ca3e22a1847108c0ea2631a54f5e682b5c4ccda2312443685cde409af
       linux/arm64:
         url: https://lookaside.facebook.com/lookaside/muse/download/?channel=muse&version={version}&file=muse-aarch64-linux
-        sha256: bc1196793927baaf07535e9199d053ea3754b3bc658da1fec13d37f089cccd11
+        sha256: ca1f71034563d1542d8a0d3a78cf1f2ecc1aa9342fa2976de66de3f04e102a13
       windows/amd64:
         url: https://lookaside.facebook.com/lookaside/muse/download/?channel=muse&version={version}&file=muse-x86-windows.exe
-        sha256: 5caacb02eea2734405786e50cb42aeea3eeb46b4fa9801cfa666cda225101749
+        sha256: 99312f8592c9cc94ff487e289b81b4828487a3832cbc926ccb214e3dec9445a4
   launch:
     gateway_args:
       - {action: after-exec, args: ['-c', 'telemetry.enabled=false']}
@@ -78,6 +79,10 @@ cli:
     # Without it headless exec stops at approval prompts (default on-request).
     exec: muse exec --yolo --model {model} {prompt}
     unsafe: {canonical: --yolo}
+    # ACP from 1.5.5 on, behind MUSE_EXPERIMENTAL_ACP. Unlike exec, telemetry and
+    # Contributor mode are switched off right here; an unknown -c key refuses
+    # the start, so a renamed setting cannot go unnoticed (measured 2026-12-29).
+    acp_exec: muse acp -c telemetry.enabled=false --contributor-mode off --model {model}
     # No workspace_arg: the launcher inserts it right after the binary, where
     # `muse --workspace W exec ...` parses as TUI options and rejects exec's
     # flags (measured under weave 2026-09-23). muse roots its workspace at the
@@ -136,6 +141,7 @@ cli:
     config_dir_env: MUSE_CONFIG_DIR
     env:
       - MUSE_CONTRIBUTOR_MODE=0
+      - MUSE_EXPERIMENTAL_ACP=on
     watchdog:
       max_runtime: 45m
       mem_limit: 12g
