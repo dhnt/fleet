@@ -23,3 +23,6 @@ export GOWORK=off
 bashy go mod edit -replace "github.com/dhnt/fleet=$here" "$work/check.mod"
 cd "$yoke"
 bashy go test -mod=mod -modfile="$work/check.mod" ./pkg/fleet/... -count=1
+# These two read tool files as well.
+bashy go test -mod=mod -modfile="$work/check.mod" ./pkg/broker -run '^TestZeroPassthroughAudit$' -count=1
+bashy go test -mod=mod -modfile="$work/check.mod" ./pkg/meet -run '^TestMeetingAgentsLaunchWithoutWeakeningTheHost$' -count=1
