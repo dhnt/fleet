@@ -37,3 +37,11 @@ bashy, which brings its own Go.
     bashy fleet update COMMIT     # 12 to 40 digits, never a branch or tag
     bashy fleet status
     bashy fleet update --undo
+
+## Releases
+
+A release is a version tag (`v0.1.0`) on a commit of main, set after the checks
+pass and a review. Who ran `bashy fleet update --auto on` gets it within a day;
+a pre-release (`v0.2.0-rc.1`) and an untagged commit are never taken by
+themselves. A bad release is withdrawn with `retract` in `go.mod` and a newer
+version; the tag stays.
