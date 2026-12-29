@@ -30,6 +30,10 @@ cli:
     # Pass --no-color so zcode's empty-screen logo shimmer (animateEmptyLogo)
     # does not continuously redraw the PTY and block pool readiness settling.
     steer_exec: zcode --mode yolo --no-color
+    # zcode dropped ACP in 2026 for a protocol of its own desktop app. bashy
+    # speaks ACP for it: this command runs one turn, --resume goes on with it.
+    acp_exec: zcode --mode yolo --output-format stream-json
+    acp_turns: {prompt: --prompt, resume: --resume, session: sessionId, text: response}
     unsafe: {values: {--mode: [yolo]}}
     prompt_position: last
     key_env: [ZCODE_API_KEY]

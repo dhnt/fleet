@@ -57,6 +57,7 @@ ids:
   dsh: kimi-k3
   kimi: kimi-k3
   copilot: kimi-k3
+  zcode: kimi-k3
   # opencode's provider id is `moonshotai`, not `moonshot` (its source says so).
   opencode: moonshotai/kimi-k3
 # Usage probe (added 2026-10-15): the documented Moonshot Check Balance

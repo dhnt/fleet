@@ -27,6 +27,7 @@ ids:
   dsh: kimi-k3.1-pro
   kimi: kimi-k3.1-pro
   copilot: kimi-k3.1-pro
+  zcode: kimi-k3.1-pro
   opencode: moonshotai/kimi-k3.1-pro
 usage:
   - id: balance
