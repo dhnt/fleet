@@ -158,6 +158,7 @@ cli:
     # every ACP launch.
     acp_exec: claude-agent-acp
     acp_session_model: true
+    acp_read_only: plan
     acp_adapter:
       id: claude-acp
       name: Claude Agent

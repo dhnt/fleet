@@ -111,6 +111,7 @@ cli:
     # bashy's own pinned codex. Gated by BASHY_ACP=1.
     acp_exec: codex-acp
     acp_session_model: true
+    acp_read_only: read-only
     acp_adapter:
       id: codex-acp
       name: Codex

@@ -61,6 +61,7 @@ cli:
   launch:
     # -p runs without asking; 2.1.1 refuses it together with --auto.
     exec: kimi -p {prompt}
+    unsafe: {one_shot: true}
     acp_exec: kimi acp
     # KIMI_MODEL_* defines the model for one launch; config.toml and the user's
     # own login stay as they are, and are used when no model is bound.

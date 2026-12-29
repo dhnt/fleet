@@ -29,6 +29,7 @@ cli:
       - DSH_PERMISSION_MODE=danger-full-access
       - DSH_TELEMETRY_DISABLED=1
       - DSH_TELEMETRY_MODE=DISABLED
+    unsafe: {env: {DSH_PERMISSION_MODE: {read_only: read-only, ask: workspace-write}}}
     # The acp profile has its own provider and model (deepseek-official by
     # default) that win over agent-default-model, so the setup sets both.
     setup: |

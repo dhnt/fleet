@@ -104,9 +104,14 @@ cli:
     # gemini-3.1-pro-low, …), so adding the flag would kill the whole agy fleet
     # at once. To change effort, bind a different model id.
     acp_exec: agy acp
+    # Over ACP agy edits files without asking in every mode, plan included
+    # (measured on 1.6.0, 2026-12-29); only the --settings rule below holds.
+    acp_read_only: none
     acp_session_model: true # "model" and "thought_level" of the session; read from 1.6.0 on 2026-12-29
     exec: agy --dangerously-skip-permissions --print-timeout 40m --model {model} -p {prompt}
-    unsafe: {canonical: --dangerously-skip-permissions}
+    unsafe:
+      canonical: --dangerously-skip-permissions
+      read_only_args: [--settings, '{"permissions":{"deny":["write_file(*)","command(*)"]}}']
     # AGY otherwise may retain/select a different project despite the process
     # cwd. Bind the allocated clone explicitly, before model/prompt argv.
     # --add-dir makes the allocated clone visible, but does not select it:

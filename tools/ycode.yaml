@@ -40,6 +40,7 @@ cli:
     # ESC, which would discard the turn instead of letting it wind down.
     # Without -m ycode looks for a local model and exits (2026-12-29).
     acp_exec: bashy ycode acp -m {model}
+    unsafe: {env: {YCODE_PERMISSION: {read_only: read-only}}}
     supports_say: true
     supports_graceful_quit: true
     notes: Headless runs one turn through `bashy genie -m MODEL MESSAGE`; interactive steering opens `bashy ycode -m MODEL`. -m names a registry API model (external endpoint) or a door/local id. A mid-turn steer line is delivered to the running turn at its next step; ESC or Ctrl-C interrupts the turn, not the session.
