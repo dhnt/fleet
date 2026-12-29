@@ -59,15 +59,22 @@ cli:
         sha256: 87756a53a9bb0915842d884eaf43f69a06b2e404bcbb05d41c519c12d4b410cb
         member: kimi
   launch:
-    exec: kimi -m {model} -p {prompt} --auto
+    # -p runs without asking; 2.1.1 refuses it together with --auto.
+    exec: kimi -p {prompt}
     acp_exec: kimi acp
+    # KIMI_MODEL_* defines the model for one launch; config.toml and the user's
+    # own login stay as they are, and are used when no model is bound.
+    key_env: [KIMI_MODEL_API_KEY]
+    env:
+      - KIMI_MODEL_NAME={model}
+      - KIMI_MODEL_BASE_URL={base_url}
     prompt_position: last
     supports_say: true
     supports_graceful_quit: true
     notes: >-
       Moonshot Kimi Code (github.com/MoonshotAI/kimi-code) — a Claude-Code-family
-      agentic CLI (interactive TUI is `kimi`). Note that `-m` takes a config.toml ALIAS,
-      not a provider/model string.
+      agentic CLI (interactive TUI is `kimi`). `-m` takes a config.toml ALIAS,
+      so a bound model travels in KIMI_MODEL_* instead.
     watchdog:
       max_runtime: 45m
       mem_limit: 12g

@@ -38,7 +38,12 @@ cli:
   launch:
     exec: copilot --allow-all --no-ask-user --model {model} -p {prompt}
     unsafe: {canonical: --allow-all}
+    acp_exec: copilot --acp --model {model}
     steer_exec: copilot --allow-all --model {model}
+    # A model with its own endpoint is used with its own key; GitHub's models
+    # have no endpoint in the catalog and use the login.
+    key_env: [COPILOT_PROVIDER_API_KEY]
+    env: ["COPILOT_PROVIDER_BASE_URL={base_url}"]
     prompt_position: last
     gateway_args:
       - {action: before-prompt, args: ['{events}']}
