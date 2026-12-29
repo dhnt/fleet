@@ -24,6 +24,7 @@ cost_micro: 10000
 ids:
   ycode: kimi-k3.1-pro
   genie: kimi-k3.1-pro
+  dsh: kimi-k3.1-pro
   opencode: moonshotai/kimi-k3.1-pro
 usage:
   - id: balance

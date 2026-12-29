@@ -29,6 +29,8 @@ cli:
       - DSH_PERMISSION_MODE=danger-full-access
       - DSH_TELEMETRY_DISABLED=1
       - DSH_TELEMETRY_MODE=DISABLED
+    # The acp profile has its own provider and model (deepseek-official by
+    # default) that win over agent-default-model, so the setup sets both.
     setup: |
       # Tokens are substituted already shell-quoted: assign to shell vars first
       # before expanding inside a heredoc.
@@ -58,13 +60,27 @@ cli:
         config:
           provider: bashy
           model: "$model"
+      - id: acp
+        config:
+          provider: bashy
+          model: "$model"
+      - id: llm-deepseek
+        disabled: true
+      - id: llm-deepseek-account
+        disabled: true
       EOF
+        # The bound key belongs to {base_url}; it must never reach DeepSeek.
+        unset DEEPSEEK_API_KEY
       else
         m="${model:-deepseek-flash}"
         cat > "$state_dir/cordis.patch.yml" <<EOF
       - id: session-log-deepseek
         disabled: true
       - id: agent-default-model
+        config:
+          provider: deepseek-official
+          model: "$m"
+      - id: acp
         config:
           provider: deepseek-official
           model: "$m"

@@ -54,6 +54,7 @@ cost_micro: 15000
 ids:
   ycode: kimi-k3
   genie: kimi-k3
+  dsh: kimi-k3
   # opencode's provider id is `moonshotai`, not `moonshot` (its source says so).
   opencode: moonshotai/kimi-k3
 # Usage probe (added 2026-10-15): the documented Moonshot Check Balance
