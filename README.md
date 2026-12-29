@@ -19,6 +19,9 @@ commit of this repository.
 - An entry that is no longer used gets `retired:`. Its file stays.
 - A tool that needs a new output format, login or terminal behaviour needs the
   code in yoke first, then its entry here.
+- `SCHEMA` holds the number of the catalog format. Raise it, here and in yoke
+  (`CatalogSchema`), when an older bashy would start a tool wrongly because it
+  does not know a new field. That bashy then refuses the catalog.
 - A tool file holds commands and download addresses. Review it like code.
 - Everything here is public: no host names, accounts, addresses or keys.
 
@@ -28,3 +31,9 @@ commit of this repository.
 
 It runs yoke's own catalog tests against the files in this folder. It needs
 bashy, which brings its own Go.
+
+## Use a commit without a new bashy
+
+    bashy fleet update COMMIT     # 12 to 40 digits, never a branch or tag
+    bashy fleet status
+    bashy fleet update --undo
