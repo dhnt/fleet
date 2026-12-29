@@ -146,16 +146,18 @@ cli:
     fork_exec: claude --resume {session} --fork-session --dangerously-skip-permissions --model {model} -p {prompt}
     # ACP rung (Sprint 418 S10): claude speaks stream-json, not ACP, so the ACP
     # agent process is the registry's bridge, claude-agent-acp — the release
-    # the ACP registry's `claude-acp` entry distributes. Pinned 2026-10-11:
+    # the ACP registry's `claude-acp` entry distributes. First pinned 2026-10-11:
     # tarball downloaded, sha256 computed, and its sha512 re-hashed to the
     # npm-published integrity below (match). The bridge's own code is
     # Apache-2.0, but it runs @anthropic-ai/claude-agent-sdk under Anthropic's
     # Commercial Terms, so the registry (and this pin) say proprietary.
-    # Installed by the operator (`npm i -g PACKAGE@VERSION`); bashy checks the
-    # installed package.json version against the pin and node on PATH before
-    # it drives it, and falls to the stream-json rung otherwise. Gated by
-    # BASHY_ACP=1 like every ACP launch.
+    # Renewed 2026-12-29. bashy downloads the registry's ready-made program and
+    # checks its sha256 (darwin/arm64 downloaded and compared; the others are the
+    # registry's own values). The archive also holds a copy of claude, which is
+    # not used: {tool} is bashy's own pinned one. Gated by BASHY_ACP=1 like
+    # every ACP launch.
     acp_exec: claude-agent-acp
+    acp_session_model: true
     acp_adapter:
       id: claude-acp
       name: Claude Agent
@@ -164,15 +166,40 @@ cli:
       authors: [Anthropic, Zed Industries, JetBrains]
       source: npm
       package: "@agentclientprotocol/claude-agent-acp"
-      version: 0.89.1
+      version: 0.120.1
       license: proprietary
       license_url: https://github.com/agentclientprotocol/claude-agent-acp/blob/main/LICENSE
       bin: claude-agent-acp
-      requires: [node]
+      env:
+        - CLAUDE_CODE_EXECUTABLE={tool}
+        # The session offers short names (opus); this adds the exact id.
+        - ANTHROPIC_CUSTOM_MODEL_OPTION={model}
+      managed:
+        source: github-release
+        version: 0.120.1
+        license: Apache-2.0
+        license_url: https://github.com/agentclientprotocol/claude-agent-acp/blob/main/LICENSE
+        assets:
+          darwin/arm64:
+            url: https://github.com/agentclientprotocol/claude-agent-acp/releases/download/v{version}/claude-agent-acp-darwin-arm64.zip
+            sha256: 5321eed994dba4b8cdf382fd7f81440de799751b8db9a5229a03e4850a299aa8
+            member: claude-agent-acp
+          darwin/amd64:
+            url: https://github.com/agentclientprotocol/claude-agent-acp/releases/download/v{version}/claude-agent-acp-darwin-x64.zip
+            sha256: f800e0484c9b55f1acd3dc3e1008c88289aca5eb11fe1e0bace77c0757edaebd
+            member: claude-agent-acp
+          linux/arm64:
+            url: https://github.com/agentclientprotocol/claude-agent-acp/releases/download/v{version}/claude-agent-acp-linux-arm64.tar.gz
+            sha256: f6df703241e91656c9283fe3acfed5fcbd9137d419cf3e939e3f500356915972
+            member: claude-agent-acp
+          linux/amd64:
+            url: https://github.com/agentclientprotocol/claude-agent-acp/releases/download/v{version}/claude-agent-acp-linux-x64.tar.gz
+            sha256: 2822464cf5d98510b2e46c8dee2586e0947236dc78f5e28d3cd47ea698a2327f
+            member: claude-agent-acp
       tarball:
-        url: https://registry.npmjs.org/@agentclientprotocol/claude-agent-acp/-/claude-agent-acp-0.89.1.tgz
-        sha256: 0df9fa22a5e1ccc39bfba37c0c58f272febed6884fb51a2df970840796ea2acb
-        integrity: sha512-t1k8YPDvo/zUghL3x2pFs40tWfYTLhYmK8jt37CVBpY7eq1Ztj2hLZBAmy9ZX++tUyJaGfuuMrzvJGvU9tjBsg==
+        url: https://registry.npmjs.org/@agentclientprotocol/claude-agent-acp/-/claude-agent-acp-0.120.1.tgz
+        sha256: 5d583e2cb1828d1a3dc4d7790634fa5a32848d3935efb8fcd61c0624eda591fd
+        integrity: sha512-nGiRJyubVQaToGCUtegc8QZHwOr/Nobkkq1VEa9PqYwYQehn9IyrxY5VWtyIBOrXTjvDl2mwFoNlAW27Lf9ALA==
     session_env:
       - CLAUDE_CODE_SESSION_ID
       - CLAUDE_SESSION_ID

@@ -105,10 +105,12 @@ cli:
     # ACP agent process is the registry's `codex-acp` bridge (it moved from
     # zed-industries to agentclientprotocol and from Rust release binaries to
     # npm at 2.x). Pinned 2026-10-11: tarball sha256 computed, sha512
-    # re-hashed to the npm integrity below (match). Apache-2.0. Installed by
-    # the operator; bashy checks version + node before driving it and falls
-    # to the --json events rung otherwise. Gated by BASHY_ACP=1.
+    # re-hashed to the npm integrity below (match). Apache-2.0. Renewed
+    # 2026-12-29: bashy downloads the package, which is one file, checks it and
+    # runs it with its own Node. Its npm dependencies are not needed: {tool} is
+    # bashy's own pinned codex. Gated by BASHY_ACP=1.
     acp_exec: codex-acp
+    acp_session_model: true
     acp_adapter:
       id: codex-acp
       name: Codex
@@ -117,15 +119,26 @@ cli:
       authors: [OpenAI, JetBrains s.r.o, Zed Industries]
       source: npm
       package: "@agentclientprotocol/codex-acp"
-      version: 2.2.2
+      version: 2.18.0
       license: Apache-2.0
       license_url: https://github.com/agentclientprotocol/codex-acp/blob/main/LICENSE
       bin: codex-acp
-      requires: [node]
+      env: ["CODEX_PATH={tool}"]
+      managed:
+        source: npm
+        version: 2.18.0
+        license: Apache-2.0
+        license_url: https://github.com/agentclientprotocol/codex-acp/blob/main/LICENSE
+        assets:
+          darwin/arm64: {url: "https://registry.npmjs.org/@agentclientprotocol/codex-acp/-/codex-acp-{version}.tgz", sha256: f48fb195c509ddff3e9f881470bb96398f9decf449a87cb02f92567110aceb13, tree: true, entrypoint: package/dist/index.js}
+          darwin/amd64: {url: "https://registry.npmjs.org/@agentclientprotocol/codex-acp/-/codex-acp-{version}.tgz", sha256: f48fb195c509ddff3e9f881470bb96398f9decf449a87cb02f92567110aceb13, tree: true, entrypoint: package/dist/index.js}
+          linux/arm64: {url: "https://registry.npmjs.org/@agentclientprotocol/codex-acp/-/codex-acp-{version}.tgz", sha256: f48fb195c509ddff3e9f881470bb96398f9decf449a87cb02f92567110aceb13, tree: true, entrypoint: package/dist/index.js}
+          linux/amd64: {url: "https://registry.npmjs.org/@agentclientprotocol/codex-acp/-/codex-acp-{version}.tgz", sha256: f48fb195c509ddff3e9f881470bb96398f9decf449a87cb02f92567110aceb13, tree: true, entrypoint: package/dist/index.js}
+          windows/amd64: {url: "https://registry.npmjs.org/@agentclientprotocol/codex-acp/-/codex-acp-{version}.tgz", sha256: f48fb195c509ddff3e9f881470bb96398f9decf449a87cb02f92567110aceb13, tree: true, entrypoint: package/dist/index.js}
       tarball:
-        url: https://registry.npmjs.org/@agentclientprotocol/codex-acp/-/codex-acp-2.2.2.tgz
-        sha256: 5f4fa33c94959c928db11687376a050e9a5e7b72dba51963b571fa55ddb86168
-        integrity: sha512-vNdeNV3jxbqaH7MYvVWzyB6cMOz+YGIV9W1xyBDsQfoii92DulZLM+ahCL2T2G6uohlaB1Yma347p2kLfAab2w==
+        url: https://registry.npmjs.org/@agentclientprotocol/codex-acp/-/codex-acp-2.18.0.tgz
+        sha256: f48fb195c509ddff3e9f881470bb96398f9decf449a87cb02f92567110aceb13
+        integrity: sha512-OXeyd7mG8ZOIGGiW+ZwoW6G6Exm1VC/+UH9gVGKa/PwH50fY4e3zTCccPgpFhYVDs1CbfC7cJIQTdE+M0FyPNg==
     session_env:
       - CODEX_SESSION_ID
       - CODEX_THREAD_ID
