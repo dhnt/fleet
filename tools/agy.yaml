@@ -103,6 +103,8 @@ cli:
     # Every binding already carries its effort in the id (gemini-3.6-flash-high,
     # gemini-3.1-pro-low, …), so adding the flag would kill the whole agy fleet
     # at once. To change effort, bind a different model id.
+    acp_exec: agy acp
+    acp_session_model: true # "model" and "thought_level" of the session; read from 1.6.0 on 2026-12-29
     exec: agy --dangerously-skip-permissions --print-timeout 40m --model {model} -p {prompt}
     unsafe: {canonical: --dangerously-skip-permissions}
     # AGY otherwise may retain/select a different project despite the process
